@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Executive Dashboard 2025</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Hospital Executive Dashboard</p>
+      <h1>ภาพรวมผลการดำเนินงานโรงพยาบาล ปี 2025</h1>
+      <p class="subtitle">สรุป workload, เตียง, การเงิน, คุณภาพบริการ และสถานะเป้าหมายสำหรับผู้บริหาร</p>
+    </div>
+    <div class="status-legend" aria-label="RAG legend">
+      <span><i class="dot green"></i>ตามเป้าหมาย</span>
+      <span><i class="dot amber"></i>เฝ้าระวัง</span>
+      <span><i class="dot red"></i>ต้องแก้ไข</span>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="filters" aria-label="filters">
+      <label>
+        เดือน
+        <select id="monthFilter"></select>
+      </label>
+      <label>
+        ไตรมาส
+        <select id="quarterFilter"></select>
+      </label>
+      <label>
+        กลุ่มบริการ
+        <select id="groupFilter"></select>
+      </label>
+      <label>
+        แผนก
+        <select id="deptFilter"></select>
+      </label>
+      <label>
+        มุมมองเปรียบเทียบ
+        <select id="compareMetric">
+          <option value="netMargin">กำไรสุทธิ</option>
+          <option value="occupancy">อัตราครองเตียง</option>
+          <option value="wait">เวลารอ OPD</option>
+          <option value="satisfaction">ความพึงพอใจ</option>
+          <option value="incidentRate">Incident rate</option>
+        </select>
+      </label>
+      <button id="resetFilters" type="button">ล้างตัวกรอง</button>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid" aria-label="executive summary"></section>
+
+    <section class="layout">
+      <article class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h2>Trend รายเดือน</h2>
+            <p>ติดตาม volume, margin และตัวชี้วัดหลักเทียบตามเวลา</p>
+          </div>
+          <div class="segmented" id="trendMode">
+            <button type="button" data-mode="volume" class="active">บริการ</button>
+            <button type="button" data-mode="finance">การเงิน</button>
+            <button type="button" data-mode="quality">คุณภาพ</button>
+          </div>
+        </div>
+        <div id="trendChart" class="chart"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Comparison</h2>
+            <p id="compareCaption">จัดอันดับตามตัวชี้วัดที่เลือก</p>
+          </div>
+        </div>
+        <div id="barChart" class="chart"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Target / RAG Status</h2>
+            <p>แสดงสถานะเป้าหมายที่มี target ในชุดข้อมูล</p>
+          </div>
+        </div>
+        <div id="ragList" class="rag-list"></div>
+      </article>
+
+      <article class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h2>Insight สำหรับผู้อำนวยการ</h2>
+            <p>ประเด็นที่ควรตัดสินใจจากข้อมูลที่กรองอยู่</p>
+          </div>
+        </div>
+        <div id="insights" class="insights"></div>
+      </article>
+
+      <article class="panel table-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Drilldown แผนก</h2>
+            <p>ตัวเลขสำคัญรายหน่วยงาน</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>แผนก</th>
+                <th>OPD</th>
+                <th>Occupancy</th>
+                <th>Wait</th>
+                <th>Net Margin</th>
+                <th>Sat.</th>
+                <th>RAG</th>
+              </tr>
+            </thead>
+            <tbody id="deptTable"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="dashboard-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
